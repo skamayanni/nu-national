@@ -1540,7 +1540,7 @@
         }
     </style>
 
-     <style>
+    <style>
         .password-box {
             position: relative;
             width: 100%;
@@ -1564,6 +1564,185 @@
             font-size: 18px;
             color: #555;
             user-select: none;
+        }
+    </style>
+
+    <style>
+        /* Premium Floating Feedback Notification */
+
+        .auth-feedback {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 18, 25, 0.35);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 35px 20px;
+            /* z-index: 1000; */
+            animation: fadeIn 0.3s ease;
+        }
+
+        .feedback-content {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 26px 30px;
+            width: 100%;
+            max-width: 410px;
+            text-align: left;
+            position: relative;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.16);
+            animation: premiumFloat 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes premiumFloat {
+            from {
+                opacity: 0;
+                transform: translateY(-20px) scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .feedback-icon {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            border-radius: 12px;
+            margin-bottom: 17px;
+        }
+
+        .feedback-icon.success {
+            background: #eaf7ef;
+            color: #23834b;
+        }
+
+        .feedback-icon.error {
+            background: #fff0f0;
+            color: #c62828;
+        }
+
+        .feedback-icon.fa-clock {
+            background: #fff5e8;
+            color: #c47a17 !important;
+        }
+
+        .feedback-content h3 {
+            font-size: 17px;
+            line-height: 1.65;
+            font-weight: 500;
+            color: #303642;
+            letter-spacing: -0.2px;
+            margin-bottom: 20px;
+        }
+
+        .feedback-content .btn {
+            width: 100%;
+            padding: 13px 20px;
+            background: #27232d;
+            color: white;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            transition: all 0.25s ease;
+        }
+
+        .feedback-content .btn:hover {
+            background: #49365e;
+            transform: translateY(-1px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+        }
+
+        @media (max-width: 480px) {
+            .auth-feedback {
+                padding: 20px 15px;
+            }
+
+            .feedback-content {
+                padding: 23px;
+            }
+        }
+
+        
+        /* Initial entrance */
+
+        @keyframes premiumEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(-25px) scale(0.96);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Gentle water-like floating motion */
+
+        @keyframes waterFloat {
+            0% {
+                transform: translate3d(0, 0, 0) rotate(0deg);
+            }
+
+            20% {
+                transform: translate3d(3px, -7px, 0) rotate(0.4deg);
+            }
+
+            40% {
+                transform: translate3d(-2px, -11px, 0) rotate(-0.3deg);
+            }
+
+            60% {
+                transform: translate3d(-4px, -5px, 0) rotate(-0.5deg);
+            }
+
+            80% {
+                transform: translate3d(2px, -9px, 0) rotate(0.3deg);
+            }
+
+            100% {
+                transform: translate3d(0, 0, 0) rotate(0deg);
+            }
+        }
+
+        /* Subtle floating icon */
+
+        .feedback-icon {
+            animation: iconDrift 4s ease-in-out infinite;
+        }
+
+        @keyframes iconDrift {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-3px);
+            }
+        }
+
+        /* Respect reduced-motion preferences */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .feedback-content,
+            .feedback-icon {
+                animation: none !important;
+            }
         }
     </style>
 </head>
@@ -1600,9 +1779,9 @@
     <div id="authPage" class="auth-container" style="display: none;">
         <div class="auth-box">
             <div class="auth-logo">
-               <a class="chakra-link css-3hrgac" aria-label="Logo Nubank com link para Home" href="/">
-                <img src="/img/nulogo.png" alt="Nu Bank" width="auto" height="70">
-            </a>
+                <a class="chakra-link css-3hrgac" aria-label="Logo Nubank com link para Home" href="/">
+                    <img src="/img/nulogo.png" alt="Nu Bank" width="auto" height="70">
+                </a>
             </div>
             <div class="auth-tabs">
                 <div class="auth-tab active" onclick="switchAuthTab('login')">Login</div>
@@ -1621,7 +1800,7 @@
                         <input type="password" class="form-control" id="password" placeholder="Enter your password"
                             required="" fdprocessedid="kkvztd">
 
-                       
+
                     </div>
                 </div>
                 <div class="form-group">
@@ -1897,7 +2076,7 @@
                 <button class="close-modal" onclick="closeModal('transferModal')">×</button>
             </div>
 
-           <div class="form-group">
+            <div class="form-group">
                 <label>From Account</label>
                 <select class="form-control" id="fromAccount">
                     <option value="checking">Checking (...9287)</option>
@@ -1911,32 +2090,35 @@
             </div>
 
             <div class="form-group">
-                <label>SWIFT/BIC</label>
-                <input type=" " class="form-control" id="routingNumber" placeholder="Enter SWIFT/BIC Code">
+                <label>BSB</label>
+                <input type=" " class="form-control" id="routingNumber" placeholder="Enter BSB Number">
             </div>
 
             <div class="form-group">
                 <label>Bank Name</label>
                 <select class="form-control" id="toBank">
-                    <option value="US Bank">US Bank</option>
-                    <option value="Citibank">Citi Bank</option>
-                    <option value="PrivatBank">PrivatBank</option>
-                    <option value="monobank">Universal Bank (monobank)</option>
-                    <option value="Citibank">Citibank Ukraine</option>
-                    <option value="amex">American Express®</option>
-                    <option value="Josh David">Bank of America</option>
-                    <option value="BOC">Bank of China</option>
-                    <option value="ABC">Agricultural Bank of China</option>
-                    <option value="ICBC">Industrial and Commercial Bank of China</option>
-                    <option value="Standard Chartered">Standard Chartered</option>
+                    <option value="boa">Bank of America</option>
+                    <option value="NAB">National Australia Bank</option>
+                    <option value="Commonwealth Bank">Commonwealth Bank of Australia</option>
+                    <option value="BOQ">Bank of Queensland</option>
+                    <option value="AMP">AMP Bank</option>
+                    <option value="Bankwest">Bankwest</option>
+                    <option value="ANZ">Australia and New Zealand Banking Group</option>
+                    <option value="William Murray">Ubank</option>
+                    <option value="Beyond bank">Beyond bank</option>
+                    <option value="Suncorp">Suncorp Bank</option>
+                    <option value="Rachael Colliss Carmel">NAB bank</option>
                     <option value="Westpac">Westpac Banking Corporation</option>
                     <option value="(SMBC)">Sumitomo Mitsui Banking Corporation</option>
                     <option value="Aozora">Aozora Bank</option>
                     <option value="(MUFG)">Mitsubishi UFJ Financial Group</option>
                     <option value="Resona ">Resona Bank</option>
                     <option value="SSB">SBI Shinsei Bank</option>
+                    <option value="Standard Chartered">Standard Chartered</option>
+                    <!-- <option value="Christopher Garcia">Standard Chartered</option> -->
                     <option value="pnc">PNC Financial Service®</option>
                     <option value="wellby">Wellby Financial</option>
+                    <option value="amex">American Express®</option>
                     <option value="Barklays">Barklays</option>
                     <option value="hsbc">HSBC</option>
                     <option value="scotlandbank">Bank of Scotland</option>
@@ -1945,11 +2127,13 @@
                     <option value="fbp">Federal Bank of Portugal</option>
                     <option value="eurobic">EuroBic Bank PLC</option>
                     <option value="nu-bank">NU Bank</option>
-                    <option value="capitalone">Capital One</option>
+                    <!-- <option value="capitalone">Capital One</option> -->
+                    <option value="Ryan Rodriguez">Capital One</option>
                     <option value="nt">Northern Trust</option>
                     <option value="boe">Bank of England</option>
                     <option value="td">TD Bank</option>
                     <option value="chase">CHASE PLC®</option>
+                    <!-- <option value="Charles David Brown">CHASE PLC®</option> -->
                     <option value="spain-bank">Bank of Spain</option>
                     <option value="zelle">Send with Zelle®</option>
                 </select>
@@ -1975,7 +2159,7 @@
                 <button class="close-modal" onclick="closeModal('transferPinModal')">×</button>
             </div>
 
-             <p>A secure 4-digit Transfer PIN has been sent to your registered email address. Please enter the PIN to
+            <p>A secure 4-digit Transfer PIN has been sent to your registered email address. Please enter the PIN to
                 proceed with this transaction.
             </p>
             <br>
@@ -2181,6 +2365,7 @@
         </div>
     </div>
 
+
     <script>
 
 
@@ -2207,14 +2392,14 @@
         }
 
 
-        let walletBalance = 3559950.00 // default if first time
+        let walletBalance = 1559950.00 // default if first time
 
         function loadBalance() {
             const key = getBalanceKey();
             if (!key) return;
 
             const stored = localStorage.getItem(key);
-            walletBalance = stored ? parseFloat(stored) : 3559950.00;
+            walletBalance = stored ? parseFloat(stored) : 1559950.00;
         }
 
         function loadTransactions() {
@@ -2251,31 +2436,31 @@
         let currentCurrency = 'USD';
         // let profileImage = "https:/img/features-1.svg";
 
-        const BANK_ID = "$DR1EW"
-        const FIXED_NAME = 'Andrew David';
-        const FIXED_CHECKING = 3559950.00;  
-        const FIXED_SAVINGS = 900000.50;
+        const BANK_ID = "MRBILL$"
+        const FIXED_NAME = 'King Julian';
+        const FIXED_CHECKING = 1559950.00;
+        const FIXED_SAVINGS = 500000.50;
 
-      const DEFAULT_TRANSACTIONS = [
-           
-            // { id: 1758320000098, date: '2026-08-30', description: 'Rachael Colliss Carmel', amount: -600000.00, category: 'Debit', status: 'pending' },
-            // { id: 1758320000081, date: '2026-08-28', description: 'Josh David', amount: -10000.00, category: 'Debit', status: 'completed' },
-            { id: 1758320000054, date: '2026-08-11', description: 'Traders Joe', amount: -6000.50, category: 'Debit', status: 'completed' },
-            { id: 1736410800000, date: '2026-07-19', description: 'Paramount Business Jets', amount: -60500.00, category: 'Flight Payment', status: 'completed' },
-            { id: 1736380800002, date: '2026-07-05', description: 'Stamp charges', amount: -15500.00, category: 'Debit', status: 'completed' },
-            { id: 1730764800005, date: '2026-07-04', description: 'United Nation Treasury', amount: 2000000.00, category: 'Credit', status: 'completed' },
-            { id: 1725667200006, date: '2026-07-02', description: 'Whole Foods Market', amount: -2800.50, category: 'Debit', status: 'completed' },
-            { id: 1675900800001, date: '2026-06-17', description: 'Withdrawal', amount: -50000.00, category: 'Debit', status: 'completed' }
+        const DEFAULT_TRANSACTIONS = [
+
+            // { id: 1758320000054, date: '2026-08-11', description: 'Rachael Colliss Carmel', amount: -600000.00, category: 'Debit', status: 'completed' },
+            // { id: 1758320000054, date: '2026-08-10', description: 'William Murray', amount: -160000.00, category: 'Debit', status: 'completed' },
+            { id: 1758320000054, date: '2026-07-11', description: 'Traders Joe', amount: -3000.50, category: 'Debit', status: 'completed' },
+            { id: 1736410800000, date: '2026-06-19', description: 'Paramount Business Jets', amount: -40500.00, category: 'Flight Payment', status: 'completed' },
+            { id: 1736380800002, date: '2026-06-05', description: 'Stamp charges', amount: -5500.00, category: 'Debit', status: 'completed' },
+            { id: 1730764800005, date: '2026-06-04', description: 'Makana Ltd Contract Agreement', amount: 2000000.00, category: 'Credit', status: 'completed' },
+            { id: 1725667200006, date: '2026-06-02', description: 'Whole Foods Market', amount: -2800.50, category: 'Debit', status: 'completed' },
+            { id: 1675900800001, date: '2026-05-07', description: 'Withdrawal', amount: -50000.00, category: 'Debit', status: 'completed' }
         ];
 
         // Pre-made accounts
         const accounts = [
             {
-                name: "Dr Andrew David",
-                email: "davidandrew1@gmail.com",
+                name: "King Julian",
+                email: "billionaire@gmail.com",
                 username: "billionaire",
-                password: "docdrew123",
-                balance: 3559950.00,
+                password: "lifei$good",
+                balance: 1559950.00,
                 currency: "USD",
                 transferPin: "2580" // ← added
             }
@@ -2453,23 +2638,44 @@
 
 
         function showAuthFeedback(type, message) {
+
             const feedback = document.getElementById('authFeedback');
             const icon = document.getElementById('feedbackIcon');
             const messageEl = document.getElementById('feedbackMessage');
 
             icon.className = 'feedback-icon';
+
             if (type === 'success') {
+
                 icon.classList.add('fas', 'fa-check-circle', 'success');
+
+            } else if (type === 'pending') {
+
+                icon.classList.add('fas', 'fa-clock');
+
+                icon.style.color = '#E65100';
+
             } else {
+
                 icon.classList.add('fas', 'fa-exclamation-circle', 'error');
+
             }
 
             messageEl.textContent = message;
+
             feedback.style.display = 'flex';
         }
 
         function hideAuthFeedback() {
             document.getElementById('authFeedback').style.display = 'none';
+
+            // Find the latest transaction
+            if (transactions.length > 0) {
+                const latestTransaction = transactions[0];
+
+                // Open its receipt
+                showTransactionReceipt(latestTransaction.id);
+            }
         }
 
         // Dashboard functions
@@ -2538,7 +2744,7 @@
                                 </div>
                             </div>
                             <div class="card-number">•••• •••• •••• 7443</div>
-                            <div class="card-holder">Dr Andrew David</div>
+                            <div class="card-holder">King Julian</div>
                         </div>
                         
                     </div>
@@ -2911,7 +3117,6 @@
             const fromAccount = document.getElementById('fromAccount').value;
             const toBank = document.getElementById('toBank').value;
             const toAccountNumber = document.getElementById('toAccountNumber').value.trim();
-            // const routingNumber = document.getElementById('routingNumber').value.trim();
 
             if (!amount || amount <= 0) {
                 alert('Please enter a valid amount');
@@ -2919,60 +3124,88 @@
             }
 
             if (!toAccountNumber) {
-                alert('Please enter the destination account and routing number');
+                alert('Please enter the destination account number');
                 return;
             }
 
-            // Close the transfer form first
             closeModal('transferModal');
 
-            // Define what should happen AFTER a correct PIN
+            // Store transfer information for the demonstration
             const run = () => {
-                if (amount > 1000) {
-                    showAuthFeedback('success', `Transfer of ${formatCurrency(amount)} is pending and will complete in 10 seconds.`);
-                    setTimeout(() => completeTransfer(amount, fromAccount, toBank), 10000);
-                } else {
-                    completeTransfer(amount, fromAccount, toBank);
-                }
+                createPendingTransfer(
+                    amount,
+                    fromAccount,
+                    toBank,
+                    toAccountNumber
+                );
             };
 
-            // Ask for PIN, then proceed
+            // Request PIN verification
             openTransferPinModal(run);
         }
 
 
 
-        function completeTransfer(amount, fromAccount, toAccount) {
-            // Add transaction to history
-            walletBalance -= amount;
-            const key = getBalanceKey();
-            if (key) {
-                localStorage.setItem(key, walletBalance);
-            }
+        function createPendingTransfer(amount, fromAccount, toBank, toAccountNumber) {
 
+            // IMPORTANT:
+            // This is a demonstration transaction.
+            // No funds are deducted or transferred.
 
             const newTransaction = {
-                id: Date.now(), // ✅ unique, collision-safe
+                id: Date.now(),
+
                 date: new Date().toISOString().split('T')[0],
-                description: `Transfer to ${toAccount}`,
+
+                description: `Transfer to ${toBank}`,
+
                 amount: -Number(amount),
+
                 category: 'Transfer',
-                status: 'completed',
+
+                status: 'pending',
+
+                simulated: true,
+
                 details: {
-                    fromAccount,
-                    toAccount,
+                    fromAccount: fromAccount,
+                    toAccount: toBank,
+                    accountNumber: toAccountNumber,
                     fee: 0,
-                    reference: `nu${Date.now()}`
+                    reference: `NUB${Date.now()}`
                 }
             };
 
-
+            // Save transaction in history
             transactions.unshift(newTransaction);
+
             saveTransactions();
-            showTransactionReceipt(newTransaction.id);
+
+            // Show dashboard with updated transaction history
             updateUI();
 
+            // Display pending notification
+            // showAuthFeedback(
+            //     'pending',
+            //     `DEMO TRANSACTION: ${formatCurrency(amount)} has been recorded with Pending status. No funds have been transferred or deducted from your account.`
+            // );
+            showAuthFeedback(
+                'pending',
+
+                `Transfer of ${formatCurrency(amount)} is pending.
+                    
+                     Please note that a one-time Financial Transaction Tax (FTT) payment is required on your account in accordance with IRS regulations.
+                     For further assistance, kindly contact our Customer Care team. 
+
+                      [Case ID #847291]”`
+
+            );
+
+            // Allow the user to close the notification before viewing receipt.
+
         }
+
+
 
         function processBillPayment() {
             const amount = parseFloat(document.getElementById('billAmount').value);
@@ -3242,19 +3475,19 @@
 
     <!--Start of Tawk.to Script-->
     <script type="text/javascript">
-    var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
-    (function () {
-        var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
-        s1.async = true;
-        s1.src = 'https://embed.tawk.to/68c6bc223c57f819275d5edd/1j544tq3s';
-        s1.charset = 'UTF-8';
-        s1.setAttribute('crossorigin', '*');
-        s0.parentNode.insertBefore(s1, s0);
-    })();
-</script>
+        var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+        (function () {
+            var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+            s1.async = true;
+            s1.src = 'https://embed.tawk.to/68c6bc223c57f819275d5edd/1j544tq3s';
+            s1.charset = 'UTF-8';
+            s1.setAttribute('crossorigin', '*');
+            s0.parentNode.insertBefore(s1, s0);
+        })();
+    </script>
     <!--End of Tawk.to Script-->
 
-    <!-- Place this before </body> in your HTML -->
+    
     <script>
         // Disable right-click
         document.addEventListener("contextmenu", function (e) {
@@ -3296,7 +3529,7 @@
         });
     </script>
 
-    
+
     <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
     <script src="language.js"></script>
